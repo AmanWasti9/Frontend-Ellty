@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Selection Modal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="card">
+      
+      <!--CARD HEADER SECTION-->
+      <div class="card-header">
+        <p>All pages</p>
+        <input type="checkbox" id="allPages" />
+      </div>
+
+      <!--SEPARATOR LINE-->
+      <div class="separator">
+        <div class="line"></div>
+      </div>
+
+      <!--CARD CONTENT SECTION-->
+      <div class="card-content">
+        <!-- Empty ul that will be populated by JavaScript -->
+        <ul id="pageList"></ul>
+      </div>
+
+      <!--SEPARATOR LINE-->
+      <div class="separator">
+        <div class="line"></div>
+      </div>
+
+      <!--BUTTON SECTION-->
+      <div class="btn">
+        <button class="done-btn">Done</button>
+      </div>
+    </div>
+
+    <!--JAVASCRIPT SECTION-->
+    <script>
+      //   DATA CONFIGURATION  
+      const pages = ["Page 1", "Page 2", "Page 3", "Page 4"];
+
+      //   DYNAMIC CONTENT GENERATION  
+      document.getElementById("pageList").innerHTML = pages
+        .map(
+          (page, index) => `
+        <li data-page-index="${index}">
+          <p>${page}</p>
+          <input type="checkbox" id="page${index}" />
+        </li>
+      `
+        )
+        .join("");
+
+      //  EVENT LISTENERS  
+      document.addEventListener('DOMContentLoaded', function() {
+        
+        //  CARD HEADER CLICK FUNCTIONALITY 
+        const cardHeader = document.querySelector('.card-header');
+        const allPagesCheckbox = document.getElementById('allPages');
+        
+        cardHeader.addEventListener('click', function(e) {
+          if (e.target.type !== 'checkbox') {
+            allPagesCheckbox.checked = !allPagesCheckbox.checked;
+          }
+        });
+
+        //   LIST ITEM CLICK FUNCTIONALITY  
+        const listItems = document.querySelectorAll('.card-content li');
+        
+        listItems.forEach(li => {
+          li.addEventListener('click', function(e) {
+            if (e.target.type !== 'checkbox') {
+              const checkbox = li.querySelector('input[type="checkbox"]');
+              checkbox.checked = !checkbox.checked;
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 130%;
+    letter-spacing: 0;
+    background-color: #FFFFFF;
+    color: #1F2128;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*   CARD CONTAINER   */
+.card {
+    background: #FFFFFF;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    width: 370px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 0;
+}
+
+/*   CARD HEADER   */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px 8px 22px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-header p {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+}
+
+/*   CARD CONTENT   */
+.card-content {
+    padding: 8px 15px 8px 22px;
+}
+
+.card-content ul {
+    list-style: none;
+}
+
+.card-content li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.card-content li:last-child {
+    border-bottom: none;
+}
+
+.card-content p {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 130%;
+    letter-spacing: 0;
+    font-weight: 400;
+    color: #333;
+}
+
+/*   CHECKBOX STYLES   */
+input[type="checkbox"] {
+    width: 23px;
+    height: 23px;
+    border: 1px solid #E3E3E3;
+    border-radius: 6px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #FFFFFF;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+input[type="checkbox"]:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input[type="checkbox"]:indeterminate {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+input[type="checkbox"]:indeterminate::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/*   HOVER EFFECTS   */
+.card-header:hover input[type="checkbox"]:not(:checked)::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #E3E3E3;
+    font-size: 15px;
+    font-weight: normal;
+
+}
+
+.card-content li:hover input[type="checkbox"]:not(:checked)::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #E3E3E3;
+    font-size: 15px;
+    font-weight: normal;
+
+}
+
+.card-header:hover input[type="checkbox"]:not(:checked),
+.card-content li:hover input[type="checkbox"]:not(:checked) {
+    border: 1px solid #BDBDBD;
+}
+
+/*   SEPARATOR LINE   */
+.separator {
+    padding: 10px 15px;
+}
+
+.line {
+    width: 100%;
+    border-top: 1px solid #CDCDCD;
+    transform: scaleY(0.7);
+    transform-origin: top;
+}
+
+/*   BUTTON SECTION   */
+.btn {
+    padding: 10px 15px;
+}
+
+.done-btn {
+    background-color: #FFCE22;
+    color: #333;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    line-height: 130%;
+    letter-spacing: 0;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+}
+
+.done-btn:hover {
+    background-color: #FFD84D;
+}
